@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Genera contraseñas aleatorias y seguras. Personaliza la longitud y los tipos de caracteres. Copia al portapapeles con un clic.">
+  <meta name="theme-color" content="#0b1120">
+  <title>Generador de Contraseñas Seguras</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <span class="header__icon" aria-hidden="true">🔐</span>
+    <h1 class="header__title">Generador de Contraseñas</h1>
+    <p class="header__subtitle">Crea contraseñas seguras al instante</p>
+  </header>
+
+  <!-- App principal -->
+  <main class="app">
+    <div class="card">
+
+      <!-- Campo de contraseña -->
+      <section class="password-display" aria-label="Contraseña generada">
+        <div class="password-field">
+          <input
+            type="password"
+            class="password-field__input"
+            id="password-output"
+            readonly
+            placeholder="Tu contraseña aparecerá aquí"
+            aria-label="Contraseña generada"
+          >
+          <button
+            type="button"
+            class="password-field__btn"
+            id="btn-toggle-visibility"
+            aria-label="Mostrar contraseña"
+            title="Mostrar / Ocultar"
+          >👁️</button>
+          <button
+            type="button"
+            class="password-field__btn"
+            id="btn-copy"
+            aria-label="Copiar contraseña"
+            title="Copiar al portapapeles"
+          >📋</button>
+        </div>
+        <div class="copy-feedback" aria-live="polite">
+          <span class="copy-feedback__text" id="copy-feedback-text">✅ ¡Copiada al portapapeles!</span>
+        </div>
+      </section>
+
+      <!-- Indicador de fortaleza -->
+      <section class="strength" id="strength-indicator" aria-label="Fortaleza de la contraseña">
+        <div class="strength__header">
+          <span class="strength__label">Fortaleza</span>
+          <span class="strength__value" id="strength-value">—</span>
+        </div>
+        <div class="strength__bar">
+          <div class="strength__fill"></div>
+        </div>
+      </section>
+
+      <!-- Opciones -->
+      <section class="options" aria-label="Opciones de generación">
+
+        <!-- Longitud -->
+        <div class="length-control">
+          <div class="length-control__header">
+            <label class="length-control__label" for="length-slider">Longitud de la contraseña</label>
+            <span class="length-control__value" id="length-value">16</span>
+          </div>
+          <input
+            type="range"
+            class="length-control__slider"
+            id="length-slider"
+            min="4"
+            max="64"
+            value="16"
+            aria-label="Longitud de la contraseña"
+          >
+        </div>
+
+        <!-- Toggles de caracteres -->
+        <div class="toggles">
+
+          <label class="toggle" for="opt-uppercase">
+            <input type="checkbox" class="toggle__checkbox" id="opt-uppercase" checked>
+            <span class="toggle__switch"></span>
+            <span class="toggle__info">
+              <span class="toggle__label">Mayúsculas</span>
+              <span class="toggle__preview">A — Z</span>
+            </span>
+          </label>
+
+          <label class="toggle" for="opt-lowercase">
+            <input type="checkbox" class="toggle__checkbox" id="opt-lowercase" checked>
+            <span class="toggle__switch"></span>
+            <span class="toggle__info">
+              <span class="toggle__label">Minúsculas</span>
+              <span class="toggle__preview">a — z</span>
+            </span>
+          </label>
+
+          <label class="toggle" for="opt-numbers">
+            <input type="checkbox" class="toggle__checkbox" id="opt-numbers" checked>
+            <span class="toggle__switch"></span>
+            <span class="toggle__info">
+              <span class="toggle__label">Números</span>
+              <span class="toggle__preview">0 — 9</span>
+            </span>
+          </label>
+
+          <label class="toggle" for="opt-symbols">
+            <input type="checkbox" class="toggle__checkbox" id="opt-symbols" checked>
+            <span class="toggle__switch"></span>
+            <span class="toggle__info">
+              <span class="toggle__label">Especiales</span>
+              <span class="toggle__preview">!@#$%...</span>
+            </span>
+          </label>
+
+        </div>
+      </section>
+
+      <!-- Mensajes de error -->
+      <div class="error-message" aria-live="polite">
+        <span class="error-message__text" id="error-message-text"></span>
+      </div>
+
+      <!-- Botón generar -->
+      <button type="button" class="generate-btn" id="btn-generate">
+        🎲 Generar Contraseña
+      </button>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Hecho con <span class="footer__heart" aria-hidden="true">❤️</span> — Generador de Contraseñas Seguras</p>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
